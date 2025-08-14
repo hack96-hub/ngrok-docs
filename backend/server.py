@@ -185,6 +185,9 @@ document.addEventListener('DOMContentLoaded', function() {
         # Save to database
         await projects_collection.insert_one(project)
         
+        # Remove MongoDB _id field for JSON serialization
+        project.pop('_id', None)
+        
         return {
             "success": True,
             "project": project,
