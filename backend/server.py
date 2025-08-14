@@ -215,6 +215,8 @@ async def get_project(project_id: str):
         project = await projects_collection.find_one({"id": project_id})
         if not project:
             raise HTTPException(status_code=404, detail="Projet non trouvé")
+        # Remove MongoDB _id field for JSON serialization
+        project.pop('_id', None)
         return {"success": True, "project": project}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
