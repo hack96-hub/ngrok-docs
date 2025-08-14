@@ -202,6 +202,9 @@ document.addEventListener('DOMContentLoaded', function() {
 async def get_projects():
     try:
         projects = await projects_collection.find().to_list(100)
+        # Remove MongoDB _id fields for JSON serialization
+        for project in projects:
+            project.pop('_id', None)
         return {"success": True, "projects": projects}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
